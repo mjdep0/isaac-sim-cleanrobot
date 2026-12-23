@@ -1,0 +1,78 @@
+#usda 1.0
+(
+    defaultPrim = "CleanRobot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "CleanRobot" (
+    prepend references = @clean_robot_base.usda@</CleanRobot>
+)
+{
+    over "chassis_link"
+    {
+        def Xform "BodyShell"
+        {
+            def Cube "LowerCenterFrame"
+            {
+                color3f[] primvars:displayColor = [(0.28, 0.3, 0.33)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (1.4, 0.3, 0.2)
+                double3 xformOp:translate = (-0.15, 0, 0.42)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "LowerFrontShell"
+            {
+                color3f[] primvars:displayColor = [(0.28, 0.3, 0.33)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.35, 0.86, 0.2)
+                double3 xformOp:translate = (0.375, 0, 0.42)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "LowerRearShell"
+            {
+                color3f[] primvars:displayColor = [(0.28, 0.3, 0.33)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.65, 0.86, 0.2)
+                double3 xformOp:translate = (-0.525, 0, 0.42)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "TopDeck"
+            {
+                color3f[] primvars:displayColor = [(0.1, 0.12, 0.15)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (1.32, 0.82, 0.08)
+                double3 xformOp:translate = (-0.15, 0, 0.56)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "ArmPedestal"
+            {
+                color3f[] primvars:displayColor = [(0.28, 0.3, 0.33)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.3, 0.36, 0.2)
+                double3 xformOp:translate = (0.2109489315, 0, 0.7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RearBallast"
+            {
+                color3f[] primvars:displayColor = [(0.1, 0.12, 0.15)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.28, 0.6, 0.08)
+                double3 xformOp:translate = (-0.65, 0, 0.38)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+}
+

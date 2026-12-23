@@ -1,0 +1,13 @@
+#usda 1.0
+(
+    defaultPrim = "CleanRobot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "CleanRobot" (
+    prepend references = @../assets/nova/Robots/NVIDIA/NovaCarter/nova_carter.usd@</nova_carter>
+)
+{
+}
+

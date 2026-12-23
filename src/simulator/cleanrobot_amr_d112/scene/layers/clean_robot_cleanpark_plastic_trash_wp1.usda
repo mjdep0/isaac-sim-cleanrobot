@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @clean_robot_cleanpark_wheelbase_stability.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    def Xform "PatrolTrashTargets"
+    {
+        def Xform "PlasticBottle_WP1" (
+            prepend references = </World/ParkEnvironment/PickupTargets/TrashSample_20_PlasticBottle_Clear>
+        )
+        {
+            matrix4d xformOp:transform = ( (0.9453973770141602, 0.32591989636421204, 0, 0), (0, 0, 1, 0), (0.32591989636421204, -0.9453973770141602, 0, 0), (-0.683125066778196, -14.209379138588156, 0.061, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

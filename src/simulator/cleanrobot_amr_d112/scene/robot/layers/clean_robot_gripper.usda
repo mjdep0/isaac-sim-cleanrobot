@@ -1,0 +1,58 @@
+#usda 1.0
+(
+    defaultPrim = "CleanRobot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "CleanRobot" (
+    prepend references = @clean_robot_bins.usda@</CleanRobot>
+)
+{
+    over "Manipulator"
+    {
+        over "M0609"
+        {
+            def Xform "Gripper" (
+                prepend references = @clean_rg2_self_contained.usdc@</onrobot_rg2ft>
+            )
+            {
+                matrix4d xformOp:transform = ( (0.999999523163, -0.0006904612435, -0.000690606475074, 0), (0.0006904612435, 0.999999761632, -2.38418559618e-7, 0), (0.000690606475074, -2.38418559618e-7, 0.999999761531, 0), (0.0000305921911717, 0.00638338513672, 0.899999962752, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "root_joint" (
+                    active = false
+                )
+                {
+                }
+
+                over "world" (
+                    delete apiSchemas = ["PhysicsRigidBodyAPI"]
+                )
+                {
+                }
+
+                over "joints"
+                {
+                    over "quick_changer_joint" (
+                        active = false
+                    )
+                    {
+                    }
+                }
+            }
+
+            def PhysicsFixedJoint "GripperMountJoint"
+            {
+                rel physics:body0 = </CleanRobot/Manipulator/M0609/link_6>
+                rel physics:body1 = </CleanRobot/Manipulator/M0609/Gripper/quick_changer>
+                bool physics:collisionEnabled = 0
+                point3f physics:localPos0 = (0, 0, 0)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+        }
+    }
+}
+

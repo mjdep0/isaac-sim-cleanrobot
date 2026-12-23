@@ -1,0 +1,76 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "ParkEnvironment" (
+        prepend references = @../park/Exports/Park_Layout_V1_Isaac_ZUp.usda@</ParkEnvironment>
+    )
+    {
+        over "RestrictedZones" (
+            active = false
+        )
+        {
+        }
+
+        over "Background"
+        {
+            over "AMR_Proxy" (
+                active = false
+            )
+            {
+            }
+
+            over "Pond_Natural_01_Visual"
+            {
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-10.299104320566052, 0, 0, 1) )
+            }
+        }
+    }
+
+    def Xform "EnvironmentLighting" (
+        prepend references = @../park/Exports/Park_Layout_V1_Isaac_Lighting.usda@</EnvironmentLighting>
+    )
+    {
+    }
+
+    def Xform "Navigation" (
+        prepend references = @../park/Exports/Park_Layout_V1_Isaac_Navigation.usda@</Navigation>
+    )
+    {
+        over "RestrictedZones" (
+            active = false
+        )
+        {
+        }
+    }
+
+    def Xform "PedestrianSetup" (
+        prepend references = @../park/Exports/Park_Layout_V1_Isaac_Pedestrian.usda@</PedestrianSetup>
+    )
+    {
+    }
+
+    def PhysicsScene "PhysicsScene" (
+        prepend apiSchemas = ["PhysxSceneAPI"]
+    )
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Xform "CleanRobot" (
+        prepend references = @../robot/CleanRobot.usda@</CleanRobot>
+    )
+    {
+        quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677)
+        double3 xformOp:translate = (1.6175898173585577, -19.045652432754707, 0.3056753015449775)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+}
+

@@ -1,0 +1,137 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @clean_robot_cleanpark_fps_test_mapopt01.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "CleanRobot"
+    {
+        over "chassis_link"
+        {
+            over "ProjectSensors"
+            {
+                over "FrontD455"
+                {
+                    over "RSD455"
+                    {
+                        over "Camera_Pseudo_Depth"
+                        {
+                            def Xform "cobot3_amr_camera_optical_frame"
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "sensors"
+            {
+                over "front_RPLidar"
+                {
+                    over "RPLidar_S2E"
+                    {
+                        def Xform "front_lidar_link"
+                        {
+                        }
+                    }
+                }
+
+                over "rear_RPLidar"
+                {
+                    over "RPLidar_S2E"
+                    {
+                        def Xform "rear_lidar_link"
+                        {
+                        }
+                    }
+                }
+
+                over "XT_32"
+                {
+                    over "PandarXT_32_10hz"
+                    {
+                        def Xform "lidar_3d_link"
+                        {
+                        }
+                    }
+                }
+            }
+        }
+
+        over "Manipulator"
+        {
+            over "M0609"
+            {
+                over "Gripper"
+                {
+                    over "angle_bracket"
+                    {
+                        over "WristD455"
+                        {
+                            over "RSD455"
+                            {
+                                over "Camera_Pseudo_Depth"
+                                {
+                                    def Xform "cobot3_wrist_color_optical_frame"
+                                    {
+                                    }
+
+                                    def Xform "cobot3_wrist_depth_optical_frame"
+                                    {
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        over "ROS"
+        {
+            over "Lidar2DGraph"
+            {
+                over "publish_odometry"
+                {
+                    string inputs:chassisFrameId = "chassis_link"
+                }
+
+                over "publish_odom_to_base_link"
+                {
+                    string inputs:childFrameId = "chassis_link"
+                }
+
+                def OmniGraphNode "publish_robot_transform_tree"
+                {
+                    uint64 inputs:context.connect = </World/CleanRobot/ROS/Lidar2DGraph/ros2_context.outputs:context>
+                    uint inputs:execIn.connect = </World/CleanRobot/ROS/Lidar2DGraph/on_playback_tick.outputs:tick>
+                    string inputs:nodeNamespace = ""
+                    rel inputs:parentPrim = </World/CleanRobot/chassis_link>
+                    string inputs:qosProfile = ""
+                    uint64 inputs:queueSize = 10
+                    bool inputs:staticPublisher = 0
+                    rel inputs:targetPrims = [
+                        </World/CleanRobot/chassis_link>,
+                        </World/CleanRobot/chassis_link/ProjectSensors/FrontD455/RSD455/Camera_Pseudo_Depth/cobot3_amr_camera_optical_frame>,
+                        </World/CleanRobot/chassis_link/sensors/front_RPLidar/RPLidar_S2E/front_lidar_link>,
+                        </World/CleanRobot/chassis_link/sensors/rear_RPLidar/RPLidar_S2E/rear_lidar_link>,
+                        </World/CleanRobot/chassis_link/sensors/XT_32/PandarXT_32_10hz/lidar_3d_link>,
+                        </World/CleanRobot/Manipulator/M0609/Gripper/angle_bracket/WristD455/RSD455/Camera_Pseudo_Depth/cobot3_wrist_color_optical_frame>,
+                        </World/CleanRobot/Manipulator/M0609/Gripper/angle_bracket/WristD455/RSD455/Camera_Pseudo_Depth/cobot3_wrist_depth_optical_frame>,
+                    ]
+                    double inputs:timeStamp.connect = </World/CleanRobot/ROS/Lidar2DGraph/read_simulation_time.outputs:simulationTime>
+                    string inputs:topicName = "/tf"
+                    token node:type = "isaacsim.ros2.bridge.ROS2PublishTransformTree"
+                    int node:typeVersion = 1
+                }
+            }
+        }
+    }
+}

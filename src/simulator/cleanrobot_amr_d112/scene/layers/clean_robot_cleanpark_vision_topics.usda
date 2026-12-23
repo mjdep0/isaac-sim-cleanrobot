@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @clean_robot_cleanpark_2d_nav_lidar.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "CleanRobot"
+    {
+        over "ROS"
+        {
+            over "CameraGraph"
+            {
+                over "wrist_publish_rgb"
+                {
+                    string inputs:topicName = "/robot_arm/rgb"
+                }
+
+                over "wrist_publish_depth"
+                {
+                    string inputs:topicName = "/robot_arm/depth"
+                }
+
+                over "amr_publish_rgb"
+                {
+                    string inputs:topicName = "/front_stereo_camera/amr/rgb"
+                }
+
+                over "amr_publish_depth"
+                {
+                    string inputs:topicName = "/front_stereo_camera/amr/depth"
+                }
+            }
+        }
+    }
+}
+

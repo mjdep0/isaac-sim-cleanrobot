@@ -1,0 +1,63 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @clean_robot_cleanpark_tf_named_wrist_amr_camera_fix_test.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "CleanRobot"
+    {
+        over "chassis_link"
+        {
+            over "sensors"
+            {
+                over "XT_32" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+
+        over "ROS"
+        {
+            over "Lidar2DGraph"
+            {
+                over "front_lidar_publish_scan"
+                {
+                    string inputs:topicName = "/cobot3/front/scan_raw"
+                }
+
+                over "rear_lidar_publish_scan"
+                {
+                    string inputs:topicName = "/cobot3/rear/scan_raw"
+                }
+
+                over "publish_robot_transform_tree"
+                {
+                    rel inputs:targetPrims = [
+                        </World/CleanRobot/chassis_link>,
+                        </World/CleanRobot/chassis_link/ProjectSensors/FrontD455/RSD455/Camera_Pseudo_Depth/cobot3_amr_camera_optical_frame>,
+                        </World/CleanRobot/chassis_link/sensors/front_RPLidar/RPLidar_S2E/front_lidar_link>,
+                        </World/CleanRobot/chassis_link/sensors/rear_RPLidar/RPLidar_S2E/rear_lidar_link>,
+                        </World/CleanRobot/Manipulator/M0609/Gripper/angle_bracket/WristD455/RSD455/Camera_Pseudo_Depth/cobot3_wrist_color_optical_frame>,
+                        </World/CleanRobot/Manipulator/M0609/Gripper/angle_bracket/WristD455/RSD455/Camera_Pseudo_Depth/cobot3_wrist_depth_optical_frame>,
+                    ]
+                }
+            }
+
+            over "Lidar3DGraph" (
+                active = false
+            )
+            {
+            }
+        }
+    }
+}
+

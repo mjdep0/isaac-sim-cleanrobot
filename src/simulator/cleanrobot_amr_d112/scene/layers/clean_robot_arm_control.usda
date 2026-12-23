@@ -1,0 +1,108 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @clean_robot_cleanpark_plastic_trash_wp1.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "CleanRobot"
+    {
+        over "ROS"
+        {
+            def OmniGraph "ArmControlGraph"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "execution"
+                token fabricCacheBacking = "StageWithoutHistory"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "OnPlaybackTick"
+                {
+                    token node:type = "omni.graph.action.OnPlaybackTick"
+                    int node:typeVersion = 2
+                    custom double outputs:deltaSeconds
+                    custom double outputs:frame
+                    custom uint outputs:tick (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    custom double outputs:time
+                }
+
+                def OmniGraphNode "Context"
+                {
+                    custom uchar inputs:domain_id = 108
+                    custom bool inputs:useDomainIDEnvVar = 0
+                    token node:type = "isaacsim.ros2.bridge.ROS2Context"
+                    int node:typeVersion = 2
+                    custom uint64 outputs:context
+                }
+
+                def OmniGraphNode "SubscribeJointState"
+                {
+                    custom uint64 inputs:context
+                    uint64 inputs:context.connect = </World/CleanRobot/ROS/ArmControlGraph/Context.outputs:context>
+                    custom uint inputs:execIn (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    uint inputs:execIn.connect = </World/CleanRobot/ROS/ArmControlGraph/OnPlaybackTick.outputs:tick>
+                    custom string inputs:nodeNamespace = ""
+                    custom string inputs:qosProfile = ""
+                    custom uint64 inputs:queueSize = 10
+                    custom string inputs:topicName = "/robot_arm/joint_command"
+                    token node:type = "isaacsim.ros2.bridge.ROS2SubscribeJointState"
+                    int node:typeVersion = 2
+                    custom uint outputs:execOut (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    custom double[] outputs:effortCommand
+                    custom token[] outputs:jointNames
+                    custom double[] outputs:positionCommand
+                    custom double outputs:timeStamp
+                    custom double[] outputs:velocityCommand
+                }
+
+                def OmniGraphNode "ArticulationController"
+                {
+                    custom double[] inputs:effortCommand
+                    custom uint inputs:execIn (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    uint inputs:execIn.connect = </World/CleanRobot/ROS/ArmControlGraph/SubscribeJointState.outputs:execOut>
+                    custom int[] inputs:jointIndices
+                    custom token[] inputs:jointNames
+                    token[] inputs:jointNames.connect = </World/CleanRobot/ROS/ArmControlGraph/SubscribeJointState.outputs:jointNames>
+                    custom double[] inputs:positionCommand
+                    double[] inputs:positionCommand.connect = </World/CleanRobot/ROS/ArmControlGraph/SubscribeJointState.outputs:positionCommand>
+                    custom string inputs:robotPath = ""
+                    custom rel inputs:targetPrim = </World/CleanRobot/chassis_link> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom double[] inputs:velocityCommand
+                    token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                    int node:typeVersion = 1
+                }
+            }
+        }
+    }
+}

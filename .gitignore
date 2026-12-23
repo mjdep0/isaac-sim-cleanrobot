@@ -1,0 +1,48 @@
+# ROS2
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary Files
+*.zip
+*.tar.gz
+*.log
+*.tmp
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# ROS2 Recordings
+*.db3
+*.mcap
+rosbag2_*/
+
+# Backup
+/src/docs/rollback/
+
+# Simulation Assets - Local Only
+/src/simulator/cleanrobot_amr_d112/scene/robot/assets/
+/src/simulator/cleanrobot_amr_d112/scene/park/
+/src/simulator/cleanrobot_amr_d112/Models/
+**/doosan-robot2/**/meshes/
+
+# Model Weights - Pending Publication Review
+*.pt

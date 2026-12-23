@@ -1,0 +1,177 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @clean_robot_cleanpark_fps_test.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "ParkEnvironment"
+    {
+        over "Ground"
+        {
+            over "Grass_50x50"
+            {
+                bool physics:collisionEnabled = 0
+                matrix4d xformOp:transform = ( (50, 0, 0, 0), (0, 0.30000001192092896, 0, 0), (0, 0, 50, 0), (0, -0.09500000596046448, 0, 1) )
+            }
+        }
+
+        over "Paths"
+        {
+            over "Pavement_Unified"
+            {
+                bool physics:collisionEnabled = 0
+            }
+
+            over "Pavement_Seam_Covers"
+            {
+                bool physics:collisionEnabled = 0
+            }
+        }
+
+        over "Background"
+        {
+            over "Rock_Outer_01" (
+                active = false
+            )
+            {
+            }
+
+            over "Rock_Outer_02" (
+                active = false
+            )
+            {
+            }
+
+            over "Rock_Outer_03" (
+                active = false
+            )
+            {
+            }
+
+            over "Rock_Outer_04" (
+                active = false
+            )
+            {
+            }
+
+            over "Rock_Outer_05" (
+                active = false
+            )
+            {
+            }
+
+            over "Rock_Outer_06" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_01" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_02" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_03" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_04" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_05" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_06" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_07" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_08" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_09" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_10" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_11" (
+                active = false
+            )
+            {
+            }
+
+            over "FlowerPatch_Outer_12" (
+                active = false
+            )
+            {
+            }
+        }
+    }
+
+    def Cube "FlatGroundCollision" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        bool physics:collisionEnabled = 1
+        double size = 1
+        token visibility = "invisible"
+        double3 xformOp:scale = (50, 50, 0.02)
+        double3 xformOp:translate = (0, 0, 0.051)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    over "CleanRobot"
+    {
+        over "ROS"
+        {
+            over "Lidar2DGraph"
+            {
+                over "differential_controller"
+                {
+                    double inputs:maxLinearSpeed = 1
+                    double inputs:maxWheelSpeed = 6
+                }
+            }
+        }
+    }
+}
+

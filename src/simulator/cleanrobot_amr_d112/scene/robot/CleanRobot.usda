@@ -1,0 +1,157 @@
+#usda 1.0
+(
+    defaultPrim = "CleanRobot"
+    metersPerUnit = 1
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "CleanRobot" (
+    prepend references = @layers/clean_robot_sensors_05_ros.usda@</CleanRobot>
+)
+{
+    double3 xformOp:translate = (0, 0, 0.2780320155)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+
+    over "chassis_link"
+    {
+        point3f physics:centerOfMass = (-0.3, 0, 0.22)
+
+        over "ProjectSensors"
+        {
+            over "FrontRGBD" (
+                active = false
+            )
+            {
+            }
+
+            def Xform "FrontD455" (
+                prepend references = @assets/d455/Sensors/Intel/RealSense/rsd455.usd@
+            )
+            {
+                matrix4d xformOp:transform = ( (0, -1, 0, 0), (0, 0, 1, 0), (-1, 0, 0, 0), (0.58, 0, 0.62, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "RSD455" (
+                    delete apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "Camera_Pseudo_Depth" (
+                        prepend apiSchemas = ["OmniLensDistortionOpenCvPinholeAPI"]
+                    )
+                    {
+                        token omni:lensdistortion:model = "opencvPinhole"
+                        float omni:lensdistortion:opencvPinhole:cx = 320
+                        float omni:lensdistortion:opencvPinhole:cy = 320
+                        float omni:lensdistortion:opencvPinhole:fx = 317.04312
+                        float omni:lensdistortion:opencvPinhole:fy = 317.04312
+                        int2 omni:lensdistortion:opencvPinhole:imageSize = (640, 640)
+                    }
+                }
+            }
+        }
+    }
+
+    over "Manipulator"
+    {
+        over "M0609"
+        {
+            over "Gripper"
+            {
+                over "angle_bracket"
+                {
+                    over "WristRGBD" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    def Xform "WristD455" (
+                        prepend references = @assets/d455/Sensors/Intel/RealSense/rsd455.usd@
+                    )
+                    {
+                        matrix4d xformOp:transform = ( (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, -1, 0), (0, -0.05, 0.055, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                        over "RSD455" (
+                            delete apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            bool physics:rigidBodyEnabled = 0
+
+                            over "Camera_Pseudo_Depth" (
+                                prepend apiSchemas = ["OmniLensDistortionOpenCvPinholeAPI"]
+                            )
+                            {
+                                token omni:lensdistortion:model = "opencvPinhole"
+                                float omni:lensdistortion:opencvPinhole:cx = 320
+                                float omni:lensdistortion:opencvPinhole:cy = 320
+                                float omni:lensdistortion:opencvPinhole:fx = 317.04312
+                                float omni:lensdistortion:opencvPinhole:fy = 317.04312
+                                int2 omni:lensdistortion:opencvPinhole:imageSize = (640, 640)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "ROS"
+    {
+        over "CameraGraph"
+        {
+            over "amr_create_render_product"
+            {
+                rel inputs:cameraPrim = </CleanRobot/chassis_link/ProjectSensors/FrontD455/RSD455/Camera_Pseudo_Depth>
+            }
+
+            def OmniGraphNode "amr_publish_depth_camera_info"
+            {
+                uint64 inputs:context.connect = </CleanRobot/ROS/CameraGraph/ros2_context.outputs:context>
+                bool inputs:enabled = 1
+                uint inputs:execIn.connect = </CleanRobot/ROS/CameraGraph/amr_create_render_product.outputs:execOut>
+                string inputs:frameId = "cobot3_amr_camera_optical_frame"
+                string inputs:frameIdRight
+                uint inputs:frameSkipCount = 5
+                string inputs:nodeNamespace = ""
+                string inputs:qosProfile = ""
+                uint64 inputs:queueSize = 10
+                token inputs:renderProductPath.connect = </CleanRobot/ROS/CameraGraph/amr_create_render_product.outputs:renderProductPath>
+                token inputs:renderProductPathRight
+                bool inputs:resetSimulationTimeOnStop = 1
+                string inputs:topicName = "/cobot3/amr_camera/depth/camera_info"
+                string inputs:topicNameRight
+                bool inputs:useSystemTime = 0
+                token node:type = "isaacsim.ros2.bridge.ROS2CameraInfoHelper"
+                int node:typeVersion = 1
+            }
+
+            over "wrist_color_create_render_product"
+            {
+                rel inputs:cameraPrim = </CleanRobot/Manipulator/M0609/Gripper/angle_bracket/WristD455/RSD455/Camera_Pseudo_Depth>
+            }
+
+            over "wrist_depth_create_render_product"
+            {
+                rel inputs:cameraPrim = </CleanRobot/Manipulator/M0609/Gripper/angle_bracket/WristD455/RSD455/Camera_Pseudo_Depth>
+            }
+        }
+
+        over "Lidar2DGraph"
+        {
+            over "front_lidar_publish_scan"
+            {
+                bool inputs:fullScan = 0
+            }
+
+            over "rear_lidar_publish_scan"
+            {
+                bool inputs:fullScan = 0
+            }
+        }
+    }
+}
+

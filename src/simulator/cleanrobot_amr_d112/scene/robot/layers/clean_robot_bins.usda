@@ -1,0 +1,102 @@
+#usda 1.0
+(
+    defaultPrim = "CleanRobot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "CleanRobot" (
+    prepend references = @clean_robot_arm.usda@</CleanRobot>
+)
+{
+    over "chassis_link"
+    {
+        def Xform "WasteBins"
+        {
+            def Cube "Base" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.16, 0.18, 0.2)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.64, 0.96, 0.03)
+                double3 xformOp:translate = (-0.25, 0, 0.615)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "FrontWall" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.28, 0.3, 0.33)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.02, 0.96, 0.3)
+                double3 xformOp:translate = (0.06, 0, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RearWall" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.28, 0.3, 0.33)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.02, 0.96, 0.3)
+                double3 xformOp:translate = (-0.56, 0, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "LeftWall" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.28, 0.3, 0.33)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.64, 0.02, 0.3)
+                double3 xformOp:translate = (-0.25, 0.47, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RightWall" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.28, 0.3, 0.33)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.64, 0.02, 0.3)
+                double3 xformOp:translate = (-0.25, -0.47, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "DividerX" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.1, 0.12, 0.15)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.02, 0.96, 0.3)
+                double3 xformOp:translate = (-0.25, 0, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "DividerY" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.1, 0.12, 0.15)]
+                uniform token primvars:displayColor:interpolation = "constant"
+                double size = 1
+                double3 xformOp:scale = (0.64, 0.02, 0.3)
+                double3 xformOp:translate = (-0.25, 0, 0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+}
+

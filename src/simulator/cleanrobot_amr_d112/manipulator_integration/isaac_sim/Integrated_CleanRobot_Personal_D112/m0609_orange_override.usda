@@ -1,0 +1,125 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+)
+
+over "World"
+{
+    over "CleanRobot"
+    {
+        over "Manipulator"
+        {
+            over "M0609"
+            {
+                over "Looks"
+                {
+                    over "material_Material_001"
+                    {
+                        over "Shader"
+                        {
+                            color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                        }
+                    }
+                    over "material_Material_001_1"
+                    {
+                        over "Shader"
+                        {
+                            color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                        }
+                    }
+                    over "material_Material_003"
+                    {
+                        over "Shader"
+                        {
+                            color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                        }
+                    }
+                    over "material_Material_006"
+                    {
+                        over "Shader"
+                        {
+                            color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                        }
+                    }
+                    over "material_Material_007"
+                    {
+                        over "Shader"
+                        {
+                            color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                        }
+                    }
+                }
+
+                over "link_2"
+                {
+                    over "Looks"
+                    {
+                        over "material_Material_001"
+                        {
+                            over "Shader"
+                            {
+                                color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                            }
+                        }
+                        over "material_Material_008"
+                        {
+                            over "Shader"
+                            {
+                                color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                            }
+                        }
+                        over "material_Material_002"
+                        {
+                            over "Shader"
+                            {
+                                color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                            }
+                        }
+                    }
+                }
+
+                over "link_4"
+                {
+                    over "Looks"
+                    {
+                        over "material_Material_004"
+                        {
+                            over "Shader"
+                            {
+                                color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                            }
+                        }
+                        over "material_Material_005"
+                        {
+                            over "Shader"
+                            {
+                                color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                            }
+                        }
+                    }
+                }
+
+                over "Gripper"
+                {
+                    over "Looks"
+                    {
+                        over "material_blue"
+                        {
+                            over "Shader"
+                            {
+                                color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                            }
+                        }
+                        over "material_silver"
+                        {
+                            over "Shader"
+                            {
+                                color3f inputs:diffuse_color_constant = (1, 0.439216, 0)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

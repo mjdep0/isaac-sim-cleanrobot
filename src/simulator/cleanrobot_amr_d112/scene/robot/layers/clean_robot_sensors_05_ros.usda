@@ -1,0 +1,167 @@
+#usda 1.0
+(
+    defaultPrim = "CleanRobot"
+    metersPerUnit = 1
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "CleanRobot" (
+    prepend references = @clean_robot_sensors_04_cameras.usda@</CleanRobot>
+)
+{
+    def Scope "ROS"
+    {
+        def OmniGraph "CameraGraph" (
+            prepend references = @clean_ros_graph_templates.usdc@</CameraGraph>
+        )
+        {
+            over "amr_create_render_product"
+            {
+                rel inputs:cameraPrim = </CleanRobot/chassis_link/ProjectSensors/FrontRGBD>
+                uint inputs:height = 640
+                uint inputs:width = 640
+            }
+
+            over "amr_publish_rgb"
+            {
+                uint inputs:frameSkipCount = 5
+            }
+
+            over "amr_publish_depth"
+            {
+                uint inputs:frameSkipCount = 5
+            }
+
+            over "amr_publish_camera_info"
+            {
+                uint inputs:frameSkipCount = 5
+            }
+
+            over "wrist_color_create_render_product"
+            {
+                rel inputs:cameraPrim = </CleanRobot/Manipulator/M0609/Gripper/angle_bracket/WristRGBD>
+                uint inputs:height = 640
+                uint inputs:width = 640
+            }
+
+            over "wrist_depth_create_render_product" (
+                active = false
+            )
+            {
+                rel inputs:cameraPrim = </CleanRobot/Manipulator/M0609/Gripper/angle_bracket/WristRGBD>
+                bool inputs:enabled = 0
+                uint inputs:height = 640
+                uint inputs:width = 640
+            }
+
+            over "wrist_publish_rgb"
+            {
+                uint inputs:frameSkipCount = 5
+            }
+
+            over "wrist_publish_color_camera_info"
+            {
+                uint inputs:frameSkipCount = 5
+            }
+
+            over "wrist_publish_depth"
+            {
+                uint inputs:execIn.connect = </CleanRobot/ROS/CameraGraph/wrist_color_create_render_product.outputs:execOut>
+                uint inputs:frameSkipCount = 5
+                token inputs:renderProductPath.connect = </CleanRobot/ROS/CameraGraph/wrist_color_create_render_product.outputs:renderProductPath>
+            }
+
+            over "wrist_publish_depth_camera_info"
+            {
+                uint inputs:execIn.connect = </CleanRobot/ROS/CameraGraph/wrist_color_create_render_product.outputs:execOut>
+                uint inputs:frameSkipCount = 5
+                token inputs:renderProductPath.connect = </CleanRobot/ROS/CameraGraph/wrist_color_create_render_product.outputs:renderProductPath>
+            }
+        }
+
+        def OmniGraph "Lidar2DGraph" (
+            prepend references = @clean_ros_graph_templates.usdc@</Lidar2DGraph>
+        )
+        {
+            over "compute_odometry"
+            {
+                rel inputs:chassisPrim = </CleanRobot/chassis_link>
+            }
+
+            over "articulation_controller"
+            {
+                rel inputs:targetPrim = </CleanRobot>
+            }
+
+            over "ros2_subscribe_twist"
+            {
+                string inputs:topicName = "/cmd_vel"
+            }
+
+            over "front_lidar_render_product"
+            {
+                rel inputs:cameraPrim = </CleanRobot/chassis_link/sensors/front_RPLidar/RPLidar_S2E>
+                uint inputs:height = 1
+                uint inputs:width = 1
+            }
+
+            over "front_lidar_publish_scan"
+            {
+                uint inputs:frameSkipCount = 0
+            }
+
+            over "rear_lidar_render_product"
+            {
+                rel inputs:cameraPrim = </CleanRobot/chassis_link/sensors/rear_RPLidar/RPLidar_S2E>
+                uint inputs:height = 1
+                uint inputs:width = 1
+            }
+
+            over "rear_lidar_publish_scan"
+            {
+                uint inputs:frameSkipCount = 0
+            }
+        }
+
+        def OmniGraph "Lidar3DGraph" (
+            prepend references = @clean_ros_graph_templates.usdc@</Lidar3DGraph>
+        )
+        {
+            over "isaac_create_render_product"
+            {
+                rel inputs:cameraPrim = </CleanRobot/chassis_link/sensors/XT_32/PandarXT_32_10hz>
+                uint inputs:height = 1
+                uint inputs:width = 1
+            }
+
+            over "ros2_rtx_lidar_helper"
+            {
+                uint inputs:frameSkipCount = 0
+                bool inputs:showDebugView = 0
+            }
+        }
+
+        def OmniGraph "ClockGraph" (
+            prepend references = @clean_ros_graph_templates.usdc@</ClockGraph>
+        )
+        {
+        }
+
+        def OmniGraph "JointStatesGraph" (
+            prepend references = @clean_ros_graph_templates.usdc@</JointStatesGraph>
+        )
+        {
+            over "Context"
+            {
+                uchar inputs:domain_id = 108
+                bool inputs:useDomainIDEnvVar = 0
+            }
+
+            over "PublisherJointState"
+            {
+                rel inputs:targetPrim = </CleanRobot/chassis_link>
+            }
+        }
+    }
+}

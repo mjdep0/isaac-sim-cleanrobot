@@ -1,0 +1,50 @@
+#usda 1.0
+(
+    defaultPrim = "CleanRobot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "CleanRobot" (
+    prepend references = @clean_robot_sensors_03_3d_lidar.usda@</CleanRobot>
+)
+{
+    over "chassis_link"
+    {
+        def Scope "ProjectSensors"
+        {
+            def Camera "FrontRGBD"
+            {
+                float2 clippingRange = (0.05, 30)
+                float focalLength = 18
+                float horizontalAperture = 20.955
+                float verticalAperture = 15.2908
+                matrix4d xformOp:transform = ( (0, -1, 0, 0), (0, 0, 1, 0), (-1, 0, 0, 0), (0.58, 0, 0.62, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+    }
+
+    over "Manipulator"
+    {
+        over "M0609"
+        {
+            over "Gripper"
+            {
+                over "angle_bracket"
+                {
+                    def Camera "WristRGBD"
+                    {
+                        float2 clippingRange = (0.03, 5)
+                        float focalLength = 18
+                        float horizontalAperture = 20.955
+                        float verticalAperture = 15.2908
+                        matrix4d xformOp:transform = ( (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, -1, 0), (0, -0.05, 0.055, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+        }
+    }
+}
+
